@@ -2,12 +2,91 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>pay with review</title>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Smart QR Payment</title>
+<style>
+* { box-sizing: border-box; }
+body {
+  margin: 0;
+  font-family: Arial, sans-serif;
+  background: #f1f5f9;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  min-height: 100vh;
+  padding: 20px;
+}
+.card {
+  background: white;
+  padding: 28px;
+  border-radius: 20px;
+  width: 100%;
+  max-width: 380px;
+  text-align: center;
+  box-shadow: 0 8px 30px #0001;
+}
+.logo { font-size: 38px; }
+h2 { color: #172554; }
+p { color: #64748b; }
+input {
+  width: 100%;
+  padding: 14px;
+  border: 1px solid #cbd5e1;
+  border-radius: 10px;
+  font-size: 18px;
+  margin: 15px 0;
+}
+button {
+  width: 100%;
+  padding: 15px;
+  background: #2563eb;
+  color: white;
+  border: 0;
+  border-radius: 10px;
+  font-size: 17px;
+  font-weight: bold;
+}
+#result { display: none; margin-top: 20px; }
+.review {
+  display: block;
+  margin-top: 15px;
+  color: #2563eb;
+}
+</style>
 </head>
 <body>
-  <h1>Welcome to QR Pay with review</h1>
-  <p>Our Smart Payment System</p>
+<div class="card">
+  <div class="logo">🏪</div>
+  <h2>Smart QR Payment</h2>
+  <p>Welcome to our store</p>
+
+  <input type="number" id="amount"
+  placeholder="Enter Amount (₹)" min="1">
+
+  <button onclick="demoPayment()">Pay Now</button>
+
+  <div id="result">
+    <h3>✅ Demo Successful!</h3>
+    <p>This is a test only. No money was transferred.</p>
+    <a class="review" href="#" onclick="return false">
+      Google Review (Demo)
+    </a>
+  </div>
+</div>
+
+<script>
+function demoPayment() {
+  const amount = Number(document.getElementById("amount").value);
+
+  if (!amount || amount <= 0) {
+    alert("Please enter a valid amount");
+    return;
+  }
+
+  document.getElementById("result").style.display = "block";
+}
+</script>
 </body>
 </html>
+
